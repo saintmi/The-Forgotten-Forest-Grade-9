@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Forgotten Forest | Narrative Story Lab</title>
+<style>
+:root{--ink:#17243b;--muted:#63718a;--paper:#fffdf8;--bg:#edf2f8;--blue:#244a78;--teal:#1b8a83;--gold:#f3b84b;--rose:#d97872;--line:#dce4ee;--shadow:0 12px 34px #20334d12}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{background:linear-gradient(120deg,#142c4c,#245b6b);color:white;padding:28px 20px 34px}
+.hero{max-width:1100px;margin:auto;display:grid;grid-template-columns:1.4fr .8fr;gap:24px;align-items:center}
+.eyebrow{text-transform:uppercase;letter-spacing:.16em;font-size:.75rem;color:#c5e6e7;font-weight:800}
+h1{font-size:clamp(2rem,5vw,3.5rem);line-height:1.05;margin:8px 0 12px}.hero p{max-width:650px;color:#e3edf4}
+.hero-art{min-height:190px;border:1px solid #ffffff42;border-radius:22px;background:linear-gradient(145deg,#1c4661,#10283e);display:grid;place-items:center;position:relative;overflow:hidden}
+.moon{position:absolute;right:18%;top:12%;width:52px;height:52px;border-radius:50%;background:#f7dca0;box-shadow:0 0 45px #f7dca077}
+.tree{position:absolute;bottom:-12px;width:0;height:0;border-left:75px solid transparent;border-right:75px solid transparent;border-bottom:180px solid #163d3c;filter:drop-shadow(35px 5px 0 #20534b)}
+.tree:after{content:"";position:absolute;left:-9px;top:150px;width:18px;height:65px;background:#614b3c}
+.tree.t2{transform:scale(.7);left:8%;bottom:-28px;border-bottom-color:#214c46}
+.tree.t3{transform:scale(.9);right:2%;bottom:-20px;border-bottom-color:#123832}
+.path{position:absolute;bottom:-35px;left:40%;width:120px;height:120px;background:#b28c62;transform:rotate(45deg);border-radius:50% 0 50% 0;opacity:.7}
+.hero-label{position:relative;z-index:2;margin-top:100px;background:#0e2636cc;padding:8px 14px;border-radius:99px;font-weight:800;color:#ffe4a8}
+.wrap{max-width:1100px;margin:22px auto;padding:0 16px 50px}
+.topline{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.progress{height:9px;background:#dbe3ed;border-radius:99px;overflow:hidden;flex:1;min-width:140px}.progress span{display:block;height:100%;background:linear-gradient(90deg,var(--teal),#79c9b2);width:0;transition:.25s}
+.steps{display:flex;gap:7px;flex-wrap:wrap;margin:16px 0}.step{border:1px solid var(--line);background:#fff;padding:8px 12px;border-radius:99px;color:var(--muted);font-size:.85rem;font-weight:700}.step.active{background:var(--blue);color:white;border-color:var(--blue)}.step:disabled{opacity:.45;cursor:not-allowed}
+.panel{display:none;background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,30px);box-shadow:var(--shadow);margin-bottom:18px}.panel.active{display:block}
+h2{font-size:clamp(1.4rem,3vw,2rem);margin:0 0 5px}h3{margin:20px 0 8px}.sub{color:var(--muted);margin-top:0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.card{border:1px solid var(--line);border-radius:15px;padding:15px;background:white}
+.tag{display:inline-block;background:#e8f3f3;color:#17645f;border-radius:99px;padding:3px 9px;font-size:.75rem;font-weight:800}
+.btn{border:0;border-radius:11px;padding:11px 16px;background:var(--blue);color:white;font-weight:800;cursor:pointer}.btn.secondary{background:#e7edf5;color:var(--ink)}.btn.teal{background:var(--teal)}.btn.gold{background:#f2c46a;color:#382b13}.btn:disabled{opacity:.4;cursor:not-allowed}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:20px}.feedback{min-height:26px;font-weight:700;color:var(--teal);margin-top:10px}.muted{color:var(--muted)}
+.word{display:inline-block;padding:7px 10px;border-radius:9px;background:#eaf0f7;margin:4px;font-weight:700}
+select,input,textarea{font:inherit;border:1px solid #cbd6e3;border-radius:9px;padding:10px;background:white;color:var(--ink);width:100%}
+textarea{min-height:95px;resize:vertical}.answer-list{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.choice{border:1px solid #cad6e4;background:white;border-radius:10px;padding:9px 12px;cursor:pointer;font-weight:700}.choice.selected{background:#dff2ed;border-color:var(--teal)}
+.sort-list{display:grid;gap:8px}.sort-item{display:flex;align-items:center;gap:10px;background:white;border:1px solid var(--line);padding:10px;border-radius:10px}.sort-item button{border:1px solid var(--line);background:#f3f6fa;border-radius:7px;padding:5px 9px;cursor:pointer}
+.scene{min-height:185px;border-radius:15px;overflow:hidden;position:relative;background:linear-gradient(145deg,#dbe9e6,#8fae9e);display:flex;align-items:end;padding:15px;color:#142b32}
+.scene .scene-caption{position:relative;z-index:2;background:#fffefaed;padding:9px 12px;border-radius:10px;max-width:80%;font-weight:800}
+.scene.library{background:linear-gradient(135deg,#c8b69b,#5d7182)}.scene.forest{background:linear-gradient(135deg,#a8c4a4,#244d48)}.scene.cabin{background:linear-gradient(135deg,#6c806f,#293b36)}.scene.box{background:linear-gradient(135deg,#243b50,#c59a55);color:#fff}
+.scene:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 78% 22%,#fff8 0 4%,transparent 5%),linear-gradient(0deg,#162d2b66,transparent 65%)}
+.scene:after{content:"";position:absolute;left:10%;right:10%;bottom:-25px;height:90px;border-radius:50%;background:#24483b88}
+.image-note{font-size:.8rem;color:var(--muted);margin-top:7px}
+audio{width:100%;margin:8px 0}
+.story-output{white-space:pre-wrap;background:#f7f9fc;border:1px solid var(--line);border-radius:12px;padding:16px;min-height:120px}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:18px}
+@media(max-width:720px){.hero{grid-template-columns:1fr}.hero-art{min-height:150px}.grid{grid-template-columns:1fr}.step{font-size:.75rem}}
+#pdfReport{display:none}
+@media print{
+  @page{size:A4;margin:16mm}
+  body{background:white!important;color:#111!important;font:11pt/1.45 Arial,sans-serif}
+  body *{visibility:hidden!important}
+  #pdfReport,#pdfReport *{visibility:visible!important}
+  #pdfReport{display:block!important;position:absolute;left:0;top:0;width:100%;color:#111}
+  #pdfReport h1{font-size:22pt;margin:0 0 6mm;color:#183b5b}
+  #pdfReport h2{font-size:15pt;margin:7mm 0 2mm;border-bottom:1px solid #bbb;padding-bottom:2mm}
+  #pdfReport h3{font-size:12pt;margin:4mm 0 1mm}
+  #pdfReport .meta{display:grid;grid-template-columns:1fr 1fr;gap:3mm;padding:4mm;background:#f1f5f8;border-radius:3mm}
+  #pdfReport .report-block{break-inside:avoid;margin:3mm 0}
+  #pdfReport .story-text{white-space:pre-wrap}
+  #pdfReport .small{font-size:9pt;color:#555}
+  #pdfReport .score{font-weight:bold}
+}
+
+/* Mission 2: tactile word tiles */
+.word-bank,.word-answer{display:flex;flex-wrap:wrap;gap:9px;min-height:66px;padding:12px;border:2px dashed #c7d5e3;border-radius:14px;background:#f7f9fc;align-content:flex-start}
+.word-bank{border-style:solid;background:#f0f5fa}
+.word-tile{border:1px solid #b8c9dc;background:#fff;border-radius:10px;padding:10px 14px;font-weight:800;color:#183653;cursor:grab;touch-action:manipulation;box-shadow:0 2px 5px #20334d12;user-select:none}
+.word-tile:active{cursor:grabbing;transform:scale(.98)}
+.word-tile.dragging{opacity:.35}
+.word-bank.drag-over,.word-answer.drag-over{background:#e2f3ee;border-color:#23877c}
+.word-answer:empty:before{content:"Drop the words here, or tap words from the box above.";color:#8492a5;font-size:.92rem}
+.clue-id{background:#fff7df;border:1px solid #f1d58c;border-radius:12px;padding:12px 14px;margin:12px 0}
+.clue-id strong{display:block;color:#72521a;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;margin-bottom:3px}
+.word-progress{display:flex;gap:6px;align-items:center;flex-wrap:wrap;color:var(--muted);font-size:.88rem}
+.word-progress span{background:#e8eef5;border-radius:99px;padding:4px 9px;font-weight:700}
+.audio-clue{background:#edf5ff;border:1px solid #cbdcf2;padding:12px;border-radius:12px;margin-top:12px}
+@media(max-width:520px){.word-tile{padding:10px 12px;font-size:.95rem}}
+
+</style>
+</head>
+<body>
+<header><div class="hero"><div><div class="eyebrow">CADAS LES · GRADE 9 · FUN ENGLISH</div><h1>The Forgotten Forest</h1><p>A picture-led narrative writing adventure. Discover vocabulary, build sentences, solve a listening mystery, and write your own story.</p><div class="tag">60-minute guided story lab</div></div><div class="hero-art" aria-label="Stylised mysterious forest illustration"><div class="moon"></div><div class="tree t2"></div><div class="tree"></div><div class="tree t3"></div><div class="path"></div><div class="hero-label">THE MAP · THE CABIN · THE SECRET</div></div></div></header>
+<main class="wrap">
+
+<section class="panel active" id="identityPanel">
+  <h2>Before We Begin · Student Identity</h2>
+  <p class="sub">Fill in your identity first. Your work and final report will carry these details.</p>
+  <div class="grid">
+    <div><label for="studentName">Student's full name</label><input id="studentName" autocomplete="name" placeholder="Write your full name"></div>
+    <div><label for="studentClass">Class</label><input id="studentClass" placeholder="Example: 9A"></div>
+  </div>
+  <div class="actions"><button class="btn teal" onclick="startLearning()">Start learning →</button></div>
+  <div class="feedback" id="identityFeedback"></div>
+</section>
+<div id="learningArea" hidden>
+
+<div class="topline"><strong id="progressLabel">Mission 1 of 6</strong><div class="progress"><span id="progressBar"></span></div><strong id="scoreLabel">Score: 0</strong></div>
+<nav class="steps" id="stepNav"></nav>
+
+<section class="panel active" id="p1">
+<h2>Mission 1 · Vocabulary Detective</h2><p class="sub">Match each word with its closest synonym. Think about meaning and context, not just memorisation.</p>
+<div class="grid" id="vocabGrid"></div><div class="feedback" id="vocabFeedback"></div>
+<div class="actions"><button class="btn teal" onclick="checkVocab()">Check answers</button><button class="btn secondary" onclick="resetVocab()">Try again</button><button class="btn" id="next1" onclick="go(1)" disabled>Complete this mission to unlock next →</button></div>
+</section>
+
+<section class="panel" id="p2">
+<h2>Mission 2 · Word Puzzle</h2>
+<p class="sub">Drag each word into the answer area to build the sentence. You can also tap a word. To return a word, simply tap it in the answer area.</p>
+<div class="card">
+  <div class="word-progress"><span id="wordChallengeLabel">Challenge 1 of 3</span><span id="wordMistakeLabel">Mistakes: 0/3</span></div>
+  <h3 id="wordPrompt">Build the sentence</h3>
+  <div class="clue-id"><strong>Clue · Bahasa Indonesia</strong><span id="wordIndonesianClue"></span></div>
+  <p><strong>Word box · Kotak kata acak</strong></p>
+  <div id="wordChoices" class="word-bank" aria-label="Random word bank"></div>
+  <p style="margin-top:16px"><strong>Your sentence · Susun kalimat di sini</strong></p>
+  <div id="builtSentence" class="word-answer" aria-label="Sentence answer area"></div>
+  <div class="actions">
+    <button class="btn secondary" onclick="clearWords()">Reset sentence</button>
+    <button class="btn teal" onclick="checkSentence()">Check answer</button>
+    <button class="btn" id="nextWordSentence" onclick="nextSentence()" disabled>Next sentence →</button>
+  </div>
+  <div class="feedback" id="sentenceFeedback" aria-live="polite"></div>
+  <div class="audio-clue" id="audioCluePanel" hidden>
+    <strong>Need a listening clue?</strong>
+    <p class="muted" style="margin:4px 0 8px">You have tried three times. Listen to the correct English sentence, then build it yourself.</p>
+    <audio id="wordClueAudio" controls preload="none"></audio>
+    <p class="image-note" id="audioClueStatus">CADAS Sound audio clue.</p>
+  </div>
+</div>
+</section>
+
+<section class="panel" id="p3">
+<h2>Mission 3 · Sentence Detective</h2><p class="sub">Arrange the events so that the paragraph makes sense. Use the up/down buttons.</p>
+<div class="card"><span class="tag">Paragraph sequencing</span><div id="sentenceSort" class="sort-list"></div><div class="actions"><button class="btn teal" onclick="checkSentenceOrder()">Check order</button><button class="btn secondary" onclick="resetSentenceOrder()">Reset</button></div><div class="feedback" id="sortFeedback"></div></div>
+</section>
+
+<section class="panel" id="p4">
+<h2>Mission 4 · Story Sequencer</h2><p class="sub">Put the four story moments in order: beginning, journey, mystery, and discovery.</p>
+<div class="grid">
+<div class="card"><div class="scene library"><div class="scene-caption">A. The old map is discovered in the school library.</div></div><div class="image-note">Canva illustration slot · Scene 1</div></div>
+<div class="card"><div class="scene forest"><div class="scene-caption">B. The friends follow the map into the forest.</div></div><div class="image-note">Canva illustration slot · Scene 2</div></div>
+<div class="card"><div class="scene cabin"><div class="scene-caption">C. They find an abandoned cabin.</div></div><div class="image-note">Canva illustration slot · Scene 3</div></div>
+<div class="card"><div class="scene box"><div class="scene-caption">D. A strange locked box reveals a secret.</div></div><div class="image-note">Canva illustration slot · Scene 4</div></div>
+</div>
+<div class="card" style="margin-top:14px"><strong>Choose the correct sequence:</strong><div id="storyChoices" class="answer-list"></div><div class="feedback" id="storyFeedback"></div></div>
+<div class="actions"><button class="btn teal" onclick="checkStoryOrder()">Check sequence</button><button class="btn" id="next4" onclick="go(4)" disabled>Complete this mission to unlock next →</button></div>
+</section>
+
+<section class="panel" id="p5">
+<h2>Mission 5 · Listening Investigation</h2><p class="sub">Listen to the story. The narrator will stop before the mystery is solved. Imagine what happens next.</p>
+<div class="card"><span class="tag">Audio story · The Map</span><h3>Listen carefully</h3><p class="muted">Dengarkan rekaman narasi. File audio disertakan dalam folder <code>assets</code>, sehingga dapat diputar secara offline.</p>
+<audio id="audioPlayer" controls preload="metadata" src="assets/mission5-listening-story.ogg"></audio>
+<div class="actions"><button class="btn teal" onclick="playListening()">▶ Play narrated story</button><button class="btn secondary" onclick="stopListening()">Stop</button><button class="btn secondary" onclick="showTranscript()">Show / hide transcript</button></div>
+<div id="transcript" hidden class="story-output" style="margin-top:10px"></div></div>
+<div class="card" style="margin-top:14px"><h3>Listening questions</h3><div id="listenQuestions"></div><div class="actions"><button class="btn teal" onclick="checkListening()">Check answers</button></div><div class="feedback" id="listenFeedback"></div></div>
+<div class="actions"><button class="btn" id="next5" onclick="go(5)" disabled>Complete this mission to unlock next →</button></div>
+</section>
+
+<section class="panel" id="p6">
+<h2>Mission 6 · Create Your Own Story</h2><p class="sub">Use the same story world, but make the events, dialogue, solution, and ending your own.</p>
+<div class="grid">
+<div class="card"><div class="scene library"><div class="scene-caption">1 · THE DISCOVERY</div></div><p>Three teenagers find an old map in the school library.</p></div>
+<div class="card"><div class="scene forest"><div class="scene-caption">2 · THE JOURNEY</div></div><p>They follow the map into a mysterious forest.</p></div>
+<div class="card"><div class="scene cabin"><div class="scene-caption">3 · THE MYSTERY</div></div><p>They discover an abandoned cabin.</p></div>
+<div class="card"><div class="scene box"><div class="scene-caption">4 · THE SECRET</div></div><p>Inside, they find a locked antique box.</p></div>
+</div>
+<div class="image-note">The four scene panels above are built-in visual placeholders. Replace them with the four Canva illustrations when Canva AI quota is available.</div>
+<h3>A. Plan your story</h3>
+<div class="grid">
+<div><label>Title of your story</label><input id="storyTitle" placeholder="e.g. The Secret Beneath the Cabin"></div>
+<div><label>Names of the three teenagers</label><input id="characters" placeholder="e.g. Maya, Daniel, and Rafi"></div>
+<div><label>When does it happen?</label><input id="when" placeholder="e.g. On a rainy Saturday afternoon"></div>
+<div><label>What is the atmosphere?</label><input id="mood" placeholder="e.g. mysterious, silent, and frightening"></div>
+</div>
+<div class="grid" style="margin-top:12px">
+<div><label>What is inside the box?</label><textarea id="secret" placeholder="Describe the object or secret they discover..."></textarea></div>
+<div><label>What problem do they face?</label><textarea id="problem" placeholder="What goes wrong? What makes the situation difficult?"></textarea></div>
+<div><label>How do they solve the problem?</label><textarea id="solution" placeholder="Explain what the characters do..."></textarea></div>
+<div><label>Choose your ending</label><select id="ending"><option value="">Choose an ending...</option><option>Happy ending</option><option>Unexpected twist</option><option>Sad ending</option><option>Mysterious ending</option></select></div>
+</div>
+<h3>B. Write your narrative (180–250 words)</h3>
+<p class="muted">Write 4–5 paragraphs. Include orientation, complication, events/climax, and resolution.</p>
+<div class="card">
+<label>Paragraph 1 · Orientation — who, where, when?</label><textarea class="para" id="para1" placeholder="One day, three friends..."></textarea>
+<label>Paragraph 2 · Complication — what problem appears?</label><textarea class="para" id="para2" placeholder="Suddenly, they noticed..."></textarea>
+<label>Paragraph 3 · Rising action and climax — what happens next?</label><textarea class="para" id="para3" placeholder="Without warning..."></textarea>
+<label>Paragraph 4 · Resolution — how does it end?</label><textarea class="para" id="para4" placeholder="Eventually..."></textarea>
+<label>Optional paragraph 5 · Reflection or closing</label><textarea class="para" id="para5" placeholder="From that day on..."></textarea>
+</div>
+<h3>C. Writer's checklist</h3>
+<div class="card" id="checklist">
+<label><input type="checkbox" class="tick"> I used at least 10 words from the vocabulary bank.</label><br>
+<label><input type="checkbox" class="tick"> I used at least 5 synonyms from Mission 1.</label><br>
+<label><input type="checkbox" class="tick"> I used at least 5 past-tense verbs.</label><br>
+<label><input type="checkbox" class="tick"> I used at least 4 sequencing expressions.</label><br>
+<label><input type="checkbox" class="tick"> My story has a clear problem and resolution.</label><br>
+<label><input type="checkbox" class="tick"> I checked spelling, punctuation, and paragraph order.</label>
+</div>
+<div class="actions no-print"><button class="btn teal" onclick="previewStory()">Preview my story</button><button class="btn secondary" onclick="saveProgress()">Save on this device</button><button class="btn" onclick="checkFinalStory()">Check final work</button><button class="btn gold" id="pdfButton" onclick="downloadStudentPDF()" disabled>Download final work as PDF</button></div>
+<div class="feedback" id="finalFeedback">Complete all six writing checklist items and write 180–250 words to achieve 100% in this final session.</div>
+<h3>My finished story</h3><div id="storyPreview" class="story-output">Your story preview will appear here.</div><div id="wordCount" class="muted"></div>
+</section>
+<footer>CADAS LES · English Fun Learning · Grade 9 · Your progress is stored locally in this browser when you choose Save.</footer>
+</div><!-- learningArea -->
+<div id="pdfReport"></div>
+</main>
+
+<script>
+const missions=["Vocabulary","Word Builder","Sentence Detective","Story Sequencer","Listening","My Own Story"];
+const $=id=>document.getElementById(id);
+let current=0, score=0, started=false;
+let missionPassed=[false,false,false,false,false,false];
+let vocabPassed=false, wordPassed=[false,false,false], paraPassed=false, storyPassed=false, listenPassed=false, finalPassed=false;
+let vocabAnswers=[], wordAnswers=["","",""], listeningAnswers=[];
+let si=0, chosen=[], paraOrder=[2,0,3,1], storyChoice="";
+const sentenceSets=[
+ ["three friends found an old map in the library","Three friends found an old map in the library."],
+ ["they decided to explore the mysterious forest","They decided to explore the mysterious forest."],
+ ["a strange light appeared behind the cabin","A strange light appeared behind the cabin."]
+];
+const vocab=[["terrified","frightened"],["enormous","huge"],["curious","interested"],["ancient","very old"],["whispered","spoke softly"],["discovered","found"],["escaped","got away"],["relieved","no longer worried"]];
+const paraCorrect=[
+ "One morning, three friends discovered an old map in the school library.",
+ "They decided to follow it because they were curious about the hidden place.",
+ "After walking for an hour, they heard a strange noise near an abandoned cabin.",
+ "Finally, they opened the door carefully and found a mysterious box."
+];
+const listeningText="It was a rainy Friday afternoon when Maya, Daniel, and Rafi stayed late at school to finish a project. In the library, Maya noticed a dusty book lying beneath a table. Inside it, they found an old map with a handwritten message: Find the place where the river bends beneath the tallest tree. The three friends were curious, but Daniel felt nervous. The next morning, they followed the map into the forest. The trees were enormous, and the path was unusually quiet. After walking for nearly an hour, they heard a soft tapping sound. It came from an abandoned wooden cabin. The door was slightly open. Rafi pushed it gently. Inside, they saw an old desk, a broken chair, and a small wooden box with a silver lock. Suddenly, the tapping stopped. A folded note was lying beside the box. It said: The secret is not what you find, but what you choose to do with it. The friends looked at one another. They had to decide whether to open the box or leave it untouched.";
+const q=[
+ ["Where did the friends find the map?",["In the school library","Near the river","Inside the cabin"],0],
+ ["How did Daniel feel before the journey?",["Excited","Nervous","Angry"],1],
+ ["What did they find inside the cabin?",["A golden crown","A small wooden box","A sleeping dog"],1],
+ ["What message was written on the note?",["Return before sunset","The secret is what you choose to do","Follow the northern road"],1]
+];
+
+function startLearning(){
+ const name=$("studentName").value.trim(), cls=$("studentClass").value.trim();
+ if(!name||!cls){$("identityFeedback").textContent="Please complete both your name and class.";return;}
+ started=true; $("identityPanel").classList.remove("active"); $("learningArea").hidden=false;
+ $("stepNav").innerHTML=missions.map((m,i)=>`<button class="step" id="nav${i}" onclick="go(${i})">${i+1}. ${m} 🔒</button>`).join("");
+ refreshNav(); go(0); saveProgress(false);
+}
+function getHighestUnlocked(){let n=0;while(n<5&&missionPassed[n])n++;return n;}
+function refreshNav(){
+ if(!started)return;
+ missions.forEach((m,i)=>{
+  const b=$("nav"+i); if(!b)return;
+  const unlocked=i<=getHighestUnlocked();
+  b.disabled=!unlocked;b.classList.toggle("active",i===current);
+  b.textContent=`${i+1}. ${m} ${missionPassed[i]?"✓":unlocked?"":"🔒"}`;
+ });
+ $("progressLabel").textContent=`Mission ${current+1} of 6`;
+ $("progressBar").style.width=((current+1)/6*100)+"%";
+ $("scoreLabel").textContent=`Session score: ${sessionScore(current)}%`;
+}
+function sessionScore(i){return missionPassed[i]?100:0;}
+function go(n){
+ if(!started)return;
+ if(n>getHighestUnlocked()){alert("You must earn 100% in the current mission before the next mission unlocks.");return;}
+ current=n;
+ document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("active",p.id==="p"+(n+1)));
+ document.querySelectorAll(".step").forEach((s,i)=>s.classList.toggle("active",i===n));
+ refreshNav();window.scrollTo({top:0,behavior:"smooth"});
+}
+function markPassed(i,ok,messageEl){
+ missionPassed[i]=!!ok;
+ if(messageEl)messageEl.textContent=ok?"100% · Mission passed. The next mission is now unlocked.":"Not yet 100%. Review your answers and try again.";
+ if(i===0)$("next1").disabled=!ok;
+ if(i===3)$("next4").disabled=!ok;
+ if(i===4)$("next5").disabled=!ok;
+ refreshNav();
+}
+function resetVocab(){
+ $("vocabGrid").innerHTML=vocab.map((v,i)=>`<div class="card"><strong>${v[0]}</strong><select id="v${i}"><option value="">Choose a synonym...</option>${vocab.map(x=>`<option value="${x[1]}">${x[1]}</option>`).sort(()=>Math.random()-.5).join("")}</select></div>`).join("");
+ $("vocabFeedback").textContent="";
+}
+function checkVocab(){
+ let n=0;vocabAnswers=[];
+ vocab.forEach((v,i)=>{let a=$("v"+i).value;vocabAnswers.push(a);if(a===v[1])n++;});
+ vocabPassed=n===8;markPassed(0,vocabPassed,$("vocabFeedback"));
+ $("vocabFeedback").textContent=vocabPassed?`8/8 correct · 100%. Mission passed!`:`${n}/8 correct · ${Math.round(n/8*100)}%. You need 8/8 to unlock Mission 2.`;
+}
+resetVocab();
+
+
+const wordClues=[
+ "Tiga teman menemukan sebuah peta tua di perpustakaan.",
+ "Mereka memutuskan untuk menjelajahi hutan misterius itu.",
+ "Sebuah cahaya aneh muncul di belakang kabin."
+];
+// Audio assets are generated once by CADAS Voice Studio and placed beside this HTML.
+const WORD_CLUE_AUDIO=[
+ "assets/mission2-clue-01.ogg",
+ "assets/mission2-clue-02.ogg",
+ "assets/mission2-clue-03.ogg"
+];
+let wordMistakes=[0,0,0], wordTileId=0;
+let wordPool=[], wordAnswer=[];
+function shuffleArray(items){
+ const a=[...items];
+ for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
+ return a;
+}
+function renderWordPuzzle(){
+ const tokens=sentenceSets[si][0].split(" ");
+ wordPool=shuffleArray(tokens.map((word,index)=>({id:`w${si}-${index}`,word})));
+ wordAnswer=[];
+ $("wordPrompt").textContent=`Build the correct English sentence · Challenge ${si+1}`;
+ $("wordIndonesianClue").textContent=wordClues[si];
+ $("wordChallengeLabel").textContent=`Challenge ${si+1} of 3`;
+ $("wordMistakeLabel").textContent=`Mistakes: ${wordMistakes[si]}/3`;
+ $("sentenceFeedback").textContent="";
+ $("nextWordSentence").disabled=true;
+ $("audioCluePanel").hidden=wordMistakes[si]<3;
+ const audio=$("wordClueAudio");
+ audio.pause();audio.removeAttribute("src");audio.load();
+ if(wordMistakes[si]>=3){
+   audio.src=WORD_CLUE_AUDIO[si];
+   $("audioClueStatus").textContent="CADAS Sound · English sentence clue. If the audio file has not been added yet, ask the teacher to provide the generated OGG file.";
+   audio.load();
+ }
+ renderWordTiles();
+ syncSentenceNextButton();
+}
+function syncSentenceNextButton(){
+ const b=$("nextWordSentence"); if(!b)return;
+ if(si===2 && wordPassed.every(Boolean)){
+   b.disabled=false; b.textContent="Lanjut ke Misi 3 →";
+ }else if(wordPassed[si]){
+   b.disabled=false; b.textContent="Next sentence →";
+ }else{
+   b.disabled=true; b.textContent="Next sentence →";
+ }
+}
+function makeWordTile(item,location){
+ const b=document.createElement("button");
+ b.type="button";b.className="word-tile";b.textContent=item.word;b.draggable=true;
+ b.dataset.id=item.id;b.setAttribute("aria-label",item.word+"; tap to move");
+ b.addEventListener("click",()=>{
+   if(location==="bank")moveWordToAnswer(item.id);
+   else moveWordToBank(item.id);
+ });
+ b.addEventListener("dragstart",e=>{
+   e.dataTransfer.setData("text/plain",item.id);
+   e.dataTransfer.effectAllowed="move";
+   b.classList.add("dragging");
+ });
+ b.addEventListener("dragend",()=>b.classList.remove("dragging"));
+ return b;
+}
+function renderWordTiles(){
+ const bank=$("wordChoices"),answer=$("builtSentence");
+ bank.innerHTML="";answer.innerHTML="";
+ wordPool.forEach(item=>bank.appendChild(makeWordTile(item,"bank")));
+ wordAnswer.forEach(item=>answer.appendChild(makeWordTile(item,"answer")));
+ [bank,answer].forEach(zone=>{
+   zone.ondragover=e=>{e.preventDefault();zone.classList.add("drag-over");};
+   zone.ondragleave=()=>zone.classList.remove("drag-over");
+   zone.ondrop=e=>{
+     e.preventDefault();zone.classList.remove("drag-over");
+     const id=e.dataTransfer.getData("text/plain");
+     if(zone===answer)moveWordToAnswer(id);else moveWordToBank(id);
+   };
+ });
+}
+function moveWordToAnswer(id){
+ const i=wordPool.findIndex(x=>x.id===id);if(i<0)return;
+ wordAnswer.push(wordPool.splice(i,1)[0]);renderWordTiles();
+}
+function moveWordToBank(id){
+ const i=wordAnswer.findIndex(x=>x.id===id);if(i<0)return;
+ wordPool.push(wordAnswer.splice(i,1)[0]);renderWordTiles();
+}
+function clearWords(){
+ wordPool=shuffleArray([...wordPool,...wordAnswer]);wordAnswer=[];renderWordTiles();
+ $("sentenceFeedback").textContent="";
+}
+function checkSentence(){
+ const answer=wordAnswer.map(x=>x.word).join(" ").toLowerCase();
+ const target=sentenceSets[si][1].replace(/[.]/g,"").toLowerCase();
+ const ok=answer===target;
+ if(ok){
+   wordPassed[si]=true;wordAnswers[si]=wordAnswer.map(x=>x.word).join(" ");
+   $("sentenceFeedback").textContent="Correct! 100% for this sentence.";
+   $("nextWordSentence").disabled=false;
+   if(wordPassed.every(Boolean)){
+     missionPassed[1]=true;
+     $("sentenceFeedback").textContent="3/3 sentences correct · 100%. Mission 2 passed! Mission 3 is now unlocked.";
+   }else if(si<2){
+     $("sentenceFeedback").textContent+=" Select Next sentence to continue.";
+   }
+ }else{
+   wordMistakes[si]++;
+   wordPassed[si]=false;wordAnswers[si]=wordAnswer.map(x=>x.word).join(" ");
+   missionPassed[1]=false;
+   $("sentenceFeedback").textContent=`Not quite. Check the word order and try again. Attempt ${wordMistakes[si]} of 3.`;
+   if(wordMistakes[si]>=3){
+     $("audioCluePanel").hidden=false;
+     const audio=$("wordClueAudio");audio.src=WORD_CLUE_AUDIO[si];audio.load();
+     $("audioClueStatus").textContent="Listen to the correct sentence in English, then try building it yourself. (CADAS Sound OGG asset required.)";
+     $("sentenceFeedback").textContent="Three incorrect attempts. The English listening clue is now available.";
+   }
+ }
+ $("wordMistakeLabel").textContent=`Mistakes: ${wordMistakes[si]}/3`;
+ syncSentenceNextButton();
+ refreshNav();saveProgress(false);
+}
+function nextSentence(){
+ if(si===2 && wordPassed.every(Boolean)){
+   go(2);
+   return;
+ }
+ if(!wordPassed[si]){alert("Susun kalimat dengan benar sebelum melanjutkan.");return;}
+ if(si>=2)return;
+ si++;renderWordPuzzle();saveProgress(false);
+}
+renderWordPuzzle();
+
+function renderParaSort(){
+ $("sentenceSort").innerHTML=paraOrder.map((v,i)=>`<div class="sort-item"><button onclick="movePara(${i},-1)">↑</button><button onclick="movePara(${i},1)">↓</button><span>${i+1}.</span><span>${paraCorrect[v]}</span></div>`).join("");
+}
+function movePara(i,d){let j=i+d;if(j<0||j>=paraOrder.length)return;[paraOrder[i],paraOrder[j]]=[paraOrder[j],paraOrder[i]];renderParaSort();}
+function checkSentenceOrder(){
+ paraPassed=paraOrder.join(",")==="0,1,2,3";markPassed(2,paraPassed,$("sortFeedback"));
+ $("sortFeedback").textContent=paraPassed?"4/4 in the correct order · 100%. Mission passed!":"Incorrect order · 0%. Put all four sentences in the logical order to pass.";
+}
+function resetSentenceOrder(){paraOrder=[2,0,3,1];renderParaSort();$("sortFeedback").textContent="";paraPassed=false;missionPassed[2]=false;refreshNav();}
+renderParaSort();
+
+$("storyChoices").innerHTML=["A → B → C → D","B → A → C → D","A → C → B → D","D → C → B → A"].map(x=>`<button class="choice" onclick="storyChoice='${x}';document.querySelectorAll('#storyChoices .choice').forEach(b=>b.classList.toggle('selected',b.textContent===x))">${x}</button>`).join("");
+function checkStoryOrder(){
+ storyPassed=storyChoice==="A → B → C → D";markPassed(3,storyPassed,$("storyFeedback"));
+ $("storyFeedback").textContent=storyPassed?"Correct sequence · 100%. Mission passed!":"Incorrect sequence · 0%. Start with the map discovery (A), then follow the journey.";
+}
+
+$("transcript").textContent=listeningText;
+$("listenQuestions").innerHTML=q.map((x,i)=>`<div style="margin:12px 0"><strong>${i+1}. ${x[0]}</strong><div class="answer-list">${x[1].map((a,j)=>`<label class="choice"><input type="radio" name="l${i}" value="${j}" style="width:auto"> ${a}</label>`).join("")}</div></div>`).join("");
+function playListening(){
+ const player=$("audioPlayer");
+ if(!player||!player.src){alert("File audio listening belum tersedia. Pastikan folder assets ikut diekstrak bersama HTML.");return;}
+ player.play().catch(()=>alert("Audio tidak dapat diputar. Periksa apakah folder assets berada di samping file HTML."));
+}
+function stopListening(){const player=$("audioPlayer");if(player){player.pause();player.currentTime=0;}}
+function showTranscript(){$("transcript").hidden=!$("transcript").hidden;}
+function checkListening(){
+ let n=0;listeningAnswers=[];
+ q.forEach((x,i)=>{let v=document.querySelector(`input[name="l${i}"]:checked`);listeningAnswers.push(v?Number(v.value):-1);if(v&&Number(v.value)===x[2])n++;});
+ listenPassed=n===4;markPassed(4,listenPassed,$("listenFeedback"));
+ $("listenFeedback").textContent=listenPassed?"4/4 correct · 100%. Mission passed!":"You answered "+n+"/4 correctly · "+Math.round(n/4*100)+"%. All four answers must be correct to unlock the writing mission.";
+}
+
+function previewStory(){
+ let title=$("storyTitle").value.trim()||"The Forgotten Forest";
+ let ps=[1,2,3,4,5].map(i=>$("para"+i).value.trim()).filter(Boolean);
+ let story=ps.join("\n\n");$("storyPreview").textContent=title+"\n\n"+story;
+ let count=story.trim()?story.trim().split(/\s+/).length:0;
+ $("wordCount").textContent=`Word count: ${count} · Target: 180–250 words`;return {title,story,count,paragraphs:ps};
+}
+function checkFinalStory(){
+ const {count}=previewStory(),ticks=[...document.querySelectorAll(".tick")].filter(x=>x.checked).length;
+ finalPassed=count>=180&&count<=250&&ticks===6;
+ markPassed(5,finalPassed,$("finalFeedback"));
+ $("finalFeedback").textContent=finalPassed?
+ "100% · Writing mission passed. Your complete student report is ready to download as PDF.":
+ `Not yet 100% · ${ticks}/6 checklist items and ${count} words. Required: all 6 checklist items and 180–250 words.`;
+ $("pdfButton").disabled=!finalPassed;
+}
+function saveProgress(showAlert=true){
+ const data={studentName:$("studentName").value,studentClass:$("studentClass").value,missionPassed,current,
+  vocabAnswers:vocab.map((v,i)=>$("v"+i).value),wordPassed,wordAnswers,wordMistakes,si,paraOrder,storyChoice,
+  listeningAnswers,storyTitle:$("storyTitle").value,characters:$("characters").value,when:$("when").value,
+  mood:$("mood").value,secret:$("secret").value,problem:$("problem").value,solution:$("solution").value,
+  ending:$("ending").value,paragraphs:[1,2,3,4,5].map(i=>$("para"+i).value),
+  checklist:[...document.querySelectorAll(".tick")].map(x=>x.checked)};
+ try{localStorage.setItem("forgottenForestGrade9_v4",JSON.stringify(data));if(showAlert)alert("Progress saved on this device.");}catch(e){if(showAlert)alert("Unable to save in this browser.");}
+}
+function restoreProgress(){
+ try{
+  const d=JSON.parse(localStorage.getItem("forgottenForestGrade9_v4")||"null");if(!d)return;
+  $("studentName").value=d.studentName||"";$("studentClass").value=d.studentClass||"";
+  if(d.studentName&&d.studentClass){started=true;$("identityPanel").classList.remove("active");$("learningArea").hidden=false;
+   $("stepNav").innerHTML=missions.map((m,i)=>`<button class="step" id="nav${i}" onclick="go(${i})">${i+1}. ${m}</button>`).join("");}
+  missionPassed=d.missionPassed||missionPassed;wordPassed=d.wordPassed||wordPassed;wordAnswers=d.wordAnswers||wordAnswers;wordMistakes=d.wordMistakes||wordMistakes;si=Number.isInteger(d.si)?d.si:0;paraOrder=d.paraOrder||paraOrder;storyChoice=d.storyChoice||"";
+  vocab.forEach((v,i)=>{if(d.vocabAnswers&&d.vocabAnswers[i])$("v"+i).value=d.vocabAnswers[i];});
+  ["storyTitle","characters","when","mood","secret","problem","solution","ending"].forEach(k=>{if(d[k]!==undefined)$(k).value=d[k];});
+  (d.paragraphs||[]).forEach((v,i)=>{if($("para"+(i+1))) $("para"+(i+1)).value=v;});
+  (d.checklist||[]).forEach((v,i)=>{if(document.querySelectorAll(".tick")[i])document.querySelectorAll(".tick")[i].checked=v;});
+  renderParaSort();renderWordPuzzle();
+  if(started){refreshNav();go(Math.min(d.current||0,getHighestUnlocked()));}
+ }catch(e){}
+}
+function escapeHtml(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function downloadStudentPDF(){
+ checkFinalStory();if(!finalPassed){alert("Complete all missions and the final writing requirements first.");return;}
+ const {title,story,count,paragraphs}=previewStory();
+ const name=$("studentName").value.trim(),cls=$("studentClass").value.trim();
+ const vocabRows=vocab.map((v,i)=>`<li>${escapeHtml(v[0])} → ${escapeHtml($("v"+i).value||"Not answered")} ${$("v"+i).value===v[1]?"✓":"✗"}</li>`).join("");
+ const sentenceRows=sentenceSets.map((s,i)=>`<li>${escapeHtml(s[1])}<br><span class="small">Student answer: ${escapeHtml(wordAnswers[i]||"Not recorded")} · ${wordPassed[i]?"Passed":"Not passed"}</span></li>`).join("");
+ const listeningRows=q.map((x,i)=>`<li>${escapeHtml(x[0])}<br><span class="small">Answer: ${escapeHtml(x[1][listeningAnswers[i]]??"Not answered")} · ${listeningAnswers[i]===x[2]?"Correct":"Incorrect"}</span></li>`).join("");
+ const checklist=[...document.querySelectorAll(".tick")].map(x=>`<li>${escapeHtml(x.parentElement.textContent.trim())} — ${x.checked?"Completed":"Not completed"}</li>`).join("");
+ $("pdfReport").innerHTML=`
+ <h1>CADAS LES · English Narrative Story Lab</h1>
+ <p><strong>The Forgotten Forest — Student Learning Report</strong></p>
+ <div class="meta"><div><strong>Student:</strong> ${escapeHtml(name)}</div><div><strong>Class:</strong> ${escapeHtml(cls)}</div><div><strong>Level:</strong> Grade 9</div><div><strong>Date:</strong> ${new Date().toLocaleDateString("en-GB")}</div></div>
+ <h2>Mission Results</h2>
+ <ol><li>Vocabulary Detective — ${missionPassed[0]?"100% · Passed":"Not passed"}</li><li>Word Architect — ${missionPassed[1]?"100% · Passed":"Not passed"}</li><li>Sentence Detective — ${missionPassed[2]?"100% · Passed":"Not passed"}</li><li>Story Sequencer — ${missionPassed[3]?"100% · Passed":"Not passed"}</li><li>Listening Investigation — ${missionPassed[4]?"100% · Passed":"Not passed"}</li><li>Create Your Own Story — ${missionPassed[5]?"100% · Passed":"Not passed"}</li></ol>
+ <h2>Mission 1 · Vocabulary Answers</h2><ol>${vocabRows}</ol>
+ <h2>Mission 2 · Sentence Building</h2><ol>${sentenceRows}</ol>
+ <h2>Mission 3 · Paragraph Sequencing</h2><p>Submitted order: ${paraOrder.map(i=>i+1).join(" → ")}. ${paraPassed?"Correct order":"Incorrect order"}.</p>
+ <h2>Mission 4 · Story Sequence</h2><p>Selected sequence: ${escapeHtml(storyChoice||"Not answered")} · ${storyPassed?"Correct":"Incorrect"}.</p>
+ <h2>Mission 5 · Listening Answers</h2><ol>${listeningRows}</ol>
+ <h2>Mission 6 · Writing Plan</h2>
+ <p><strong>Story title:</strong> ${escapeHtml(title)}<br><strong>Characters:</strong> ${escapeHtml($("characters").value)}<br><strong>When:</strong> ${escapeHtml($("when").value)}<br><strong>Atmosphere:</strong> ${escapeHtml($("mood").value)}<br><strong>Secret:</strong> ${escapeHtml($("secret").value)}<br><strong>Problem:</strong> ${escapeHtml($("problem").value)}<br><strong>Solution:</strong> ${escapeHtml($("solution").value)}<br><strong>Ending:</strong> ${escapeHtml($("ending").value)}</p>
+ <h2>Writer's Checklist</h2><ul>${checklist}</ul>
+ <h2>My Original Narrative</h2><h3>${escapeHtml(title)}</h3><div class="story-text">${escapeHtml(story)}</div><p class="small">Word count: ${count} words</p>
+ <p class="small">Generated from the student's completed CADAS LES Narrative Story Lab activity.</p>`;
+ window.print();
+}
+restoreProgress();
+</script>
+
+</body></html>
