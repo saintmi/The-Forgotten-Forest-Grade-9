@@ -1,18 +1,19 @@
 # The Forgotten Forest — Grade 9
 
-Static HTML learning activity for Grade 9 English.
+Static HTML English learning activity for Grade 9.
 
-## Run
+## Live assets
+All four Gemini TTS MP3 files are committed in `assets/` and referenced by `index.html`.
 
-Open `index.html` in a modern browser, or serve this repository as a static site.
+- `assets/mission2-clue-01.mp3`
+- `assets/mission2-clue-02.mp3`
+- `assets/mission2-clue-03.mp3`
+- `assets/mission5-listening-story.mp3`
 
-## Audio assets
+The audio files were fetched back from GitHub and validated with ffprobe. The browser HTML references the MP3 paths.
 
-The HTML expects these Gemini TTS files under `assets/`:
+## Deploy
+- Vercel project: `the-forgotten-forest-grade-9`
+- GitHub Pages workflow: `.github/workflows/pages.yml`
 
-- `mission2-clue-01.ogg`
-- `mission2-clue-02.ogg`
-- `mission2-clue-03.ogg`
-- `mission5-listening-story.ogg`
-
-These audio files have been generated in CADAS Voice Studio but have **not yet been committed to this repository**. Until they are added at the paths above, the audio controls will not play. Do not treat the audio portion as complete.
+To enable GitHub Pages, open **Settings → Pages** and set **Build and deployment → Source** to **GitHub Actions**. The workflow then publishes the static site on pushes to `main`.
