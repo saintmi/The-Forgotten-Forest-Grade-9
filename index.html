@@ -148,7 +148,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:18px}
 <section class="panel" id="p5">
 <h2>Mission 5 · Listening Investigation</h2><p class="sub">Listen to the story. The narrator will stop before the mystery is solved. Imagine what happens next.</p>
 <div class="card"><span class="tag">Audio story · The Map</span><h3>Listen carefully</h3><p class="muted">Dengarkan rekaman narasi. File audio disertakan dalam folder <code>assets</code>, sehingga dapat diputar secara offline.</p>
-<audio id="audioPlayer" controls preload="metadata" src="assets/mission5-listening-story.ogg"></audio>
+<audio id="audioPlayer" controls preload="metadata" src="assets/mission5-listening-story.mp3"></audio>
 <div class="actions"><button class="btn teal" onclick="playListening()">▶ Play narrated story</button><button class="btn secondary" onclick="stopListening()">Stop</button><button class="btn secondary" onclick="showTranscript()">Show / hide transcript</button></div>
 <div id="transcript" hidden class="story-output" style="margin-top:10px"></div></div>
 <div class="card" style="margin-top:14px"><h3>Listening questions</h3><div id="listenQuestions"></div><div class="actions"><button class="btn teal" onclick="checkListening()">Check answers</button></div><div class="feedback" id="listenFeedback"></div></div>
@@ -289,9 +289,9 @@ const wordClues=[
 ];
 // Audio assets are generated once by CADAS Voice Studio and placed beside this HTML.
 const WORD_CLUE_AUDIO=[
- "assets/mission2-clue-01.ogg",
- "assets/mission2-clue-02.ogg",
- "assets/mission2-clue-03.ogg"
+ "assets/mission2-clue-01.mp3",
+ "assets/mission2-clue-02.mp3",
+ "assets/mission2-clue-03.mp3"
 ];
 let wordMistakes=[0,0,0], wordTileId=0;
 let wordPool=[], wordAnswer=[];
