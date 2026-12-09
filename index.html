@@ -93,7 +93,9 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:18px}
 </section>
 <div id="learningArea" hidden>
 
-<div class="topline"><strong id="progressLabel">Mission 1 of 6</strong><div class="progress"><span id="progressBar"></span></div><strong id="scoreLabel">Score: 0</strong></div>\n<p id="saveStatus" class="image-note" role="status" aria-live="polite">Progress akan tersimpan otomatis di browser ini.</p>
+<div class="topline"><strong id="progressLabel">Mission 1 of 6</strong><div class="progress"><span id="progressBar"></span></div><strong id="scoreLabel">Score: 0</strong></div>
+<p id="saveStatus" class="image-note" role="status" aria-live="polite">Progress akan tersimpan otomatis di browser ini.</p>
+<div class="actions" style="margin-top:8px"><button class="btn secondary" type="button" onclick="resetAllProgress()">Reset seluruh progres siswa</button></div>
 <nav class="steps" id="stepNav"></nav>
 
 <section class="panel active" id="p1">
@@ -481,6 +483,18 @@ function checkFinalStory(){
  "100% · Writing mission passed. Your complete student report is ready to download as PDF.":
  `Belum lulus · ${ticks}/6 checklist items dan ${count} kata. Syarat: minimal 70 kata dan semua 6 checklist items.`;
  $("pdfButton").disabled=!finalPassed;
+}
+function resetAllProgress(){
+ const confirmed=window.confirm("Reset seluruh progres siswa pada browser ini? Nama, kelas, jawaban, nilai, dan cerita yang tersimpan akan dihapus. Tindakan ini tidak dapat dibatalkan.");
+ if(!confirmed)return;
+ try{
+  localStorage.removeItem("forgottenForestGrade9_v5");
+  localStorage.removeItem("forgottenForestGrade9_v4");
+ }catch(e){
+  alert("Browser tidak mengizinkan penghapusan data. Silakan periksa pengaturan penyimpanan browser.");
+  return;
+ }
+ window.location.reload();
 }
 function saveProgress(showAlert=true){
  const data={
