@@ -93,7 +93,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:18px}
 </section>
 <div id="learningArea" hidden>
 
-<div class="topline"><strong id="progressLabel">Mission 1 of 6</strong><div class="progress"><span id="progressBar"></span></div><strong id="scoreLabel">Score: 0</strong></div>
+<div class="topline"><strong id="progressLabel">Mission 1 of 6</strong><div class="progress"><span id="progressBar"></span></div><strong id="scoreLabel">Score: 0</strong></div>\n<p id="saveStatus" class="image-note" role="status" aria-live="polite">Progress akan tersimpan otomatis di browser ini.</p>
 <nav class="steps" id="stepNav"></nav>
 
 <section class="panel active" id="p1">
@@ -483,28 +483,77 @@ function checkFinalStory(){
  $("pdfButton").disabled=!finalPassed;
 }
 function saveProgress(showAlert=true){
- const data={studentName:$("studentName").value,studentClass:$("studentClass").value,missionPassed,current,
-  vocabAnswers:vocab.map((v,i)=>$("v"+i).value),wordPassed,wordAnswers,wordMistakes,si,paraOrder,storyChoice,
-  listeningAnswers,storyTitle:$("storyTitle").value,characters:$("characters").value,when:$("when").value,
-  mood:$("mood").value,secret:$("secret").value,problem:$("problem").value,solution:$("solution").value,
-  ending:$("ending").value,paragraphs:[1,2,3,4,5].map(i=>$("para"+i).value),
-  checklist:[...document.querySelectorAll(".tick")].map(x=>x.checked)};
- try{localStorage.setItem("forgottenForestGrade9_v4",JSON.stringify(data));if(showAlert)alert("Progress saved on this device.");}catch(e){if(showAlert)alert("Unable to save in this browser.");}
+ const data={
+  studentName: $("studentName").value, studentClass: $("studentClass").value,
+  missionPassed, current, vocabAnswers:vocab.map((v,i)=>$("v"+i)?.value||""),
+  wordPassed, wordAnswers, wordMistakes, si,
+  wordPool, wordAnswer, paraOrder, paraPassed, storyChoice, storyPassed,
+  listeningAnswers,
+  listeningSelected:q.map((x,i)=>{const el=document.querySelector(`input[name="l${i}"]:checked`);return el?Number(el.value):-1;}),
+  storyTitle:$("storyTitle").value, characters:$("characters").value, when:$("when").value,
+  mood:$("mood").value, secret:$("secret").value, problem:$("problem").value, solution:$("solution").value,
+  ending:$("ending").value, paragraphs:[1,2,3,4,5].map(i=>$("para"+i).value),
+  checklist:[...document.querySelectorAll(".tick")].map(x=>x.checked),
+  updatedAt:new Date().toISOString()
+ };
+ try{
+  localStorage.setItem("forgottenForestGrade9_v5",JSON.stringify(data));
+  const status=$("saveStatus");
+  if(status)status.textContent="Progress tersimpan otomatis · "+new Date().toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"});
+  if(showAlert)alert("Progress tersimpan di browser/perangkat ini.");
+  return true;
+ }catch(e){
+  const status=$("saveStatus");if(status)status.textContent="Gagal menyimpan. Periksa ruang penyimpanan browser.";
+  if(showAlert)alert("Progress tidak dapat disimpan di browser ini.");
+  return false;
+ }
 }
 function restoreProgress(){
  try{
-  const d=JSON.parse(localStorage.getItem("forgottenForestGrade9_v4")||"null");if(!d)return;
+  const raw=localStorage.getItem("forgottenForestGrade9_v5")||localStorage.getItem("forgottenForestGrade9_v4");
+  const d=JSON.parse(raw||"null");if(!d)return;
   $("studentName").value=d.studentName||"";$("studentClass").value=d.studentClass||"";
-  if(d.studentName&&d.studentClass){started=true;$("identityPanel").classList.remove("active");$("learningArea").hidden=false;
-   $("stepNav").innerHTML=missions.map((m,i)=>`<button class="step" id="nav${i}" onclick="go(${i})">${i+1}. ${m}</button>`).join("");}
-  missionPassed=d.missionPassed||missionPassed;wordPassed=d.wordPassed||wordPassed;wordAnswers=d.wordAnswers||wordAnswers;wordMistakes=d.wordMistakes||wordMistakes;si=Number.isInteger(d.si)?d.si:0;paraOrder=d.paraOrder||paraOrder;storyChoice=d.storyChoice||"";
-  vocab.forEach((v,i)=>{if(d.vocabAnswers&&d.vocabAnswers[i])$("v"+i).value=d.vocabAnswers[i];});
+  if(d.studentName&&d.studentClass){
+   started=true;$("identityPanel").classList.remove("active");$("learningArea").hidden=false;
+   $("stepNav").innerHTML=missions.map((m,i)=>`<button class="step" id="nav${i}" onclick="go(${i})">${i+1}. ${m}</button>`).join("");
+  }
+  if(Array.isArray(d.missionPassed))missionPassed=d.missionPassed;
+  if(Array.isArray(d.wordPassed))wordPassed=d.wordPassed;
+  if(Array.isArray(d.wordAnswers))wordAnswers=d.wordAnswers;
+  if(Array.isArray(d.wordMistakes))wordMistakes=d.wordMistakes;
+  si=Number.isInteger(d.si)?Math.max(0,Math.min(2,d.si)):0;
+  if(Array.isArray(d.wordPool))wordPool=d.wordPool;
+  if(Array.isArray(d.wordAnswer))wordAnswer=d.wordAnswer;
+  if(Array.isArray(d.paraOrder))paraOrder=d.paraOrder;
+  paraPassed=!!d.paraPassed;storyChoice=d.storyChoice||"";storyPassed=!!d.storyPassed;
+  if(Array.isArray(d.listeningAnswers))listeningAnswers=d.listeningAnswers;
+  vocab.forEach((v,i)=>{const el=$("v"+i);if(el&&d.vocabAnswers&&d.vocabAnswers[i]!==undefined)el.value=d.vocabAnswers[i];});
   ["storyTitle","characters","when","mood","secret","problem","solution","ending"].forEach(k=>{if(d[k]!==undefined)$(k).value=d[k];});
   (d.paragraphs||[]).forEach((v,i)=>{if($("para"+(i+1))) $("para"+(i+1)).value=v;});
-  (d.checklist||[]).forEach((v,i)=>{if(document.querySelectorAll(".tick")[i])document.querySelectorAll(".tick")[i].checked=v;});
-  renderParaSort();renderWordPuzzle();
-  if(started){refreshNav();go(Math.min(d.current||0,getHighestUnlocked()));}
- }catch(e){}
+  (d.checklist||[]).forEach((v,i)=>{const ticks=document.querySelectorAll(".tick");if(ticks[i])ticks[i].checked=!!v;});
+  renderParaSort();
+  if(Array.isArray(d.wordPool)&&Array.isArray(d.wordAnswer)){
+   renderWordTiles();$("wordChallengeLabel").textContent=`Challenge ${si+1} of 3`;
+   $("wordMistakeLabel").textContent=`Mistakes: ${wordMistakes[si]||0}/3`;
+   $("audioCluePanel").hidden=(wordMistakes[si]||0)<3;
+  }else renderWordPuzzle();
+  if(d.listeningSelected||d.listeningAnswers){
+   const selected=d.listeningSelected||d.listeningAnswers;
+   selected.forEach((v,i)=>{if(v>=0){const el=document.querySelector(`input[name="l${i}"][value="${v}"]`);if(el)el.checked=true;}});
+  }
+  if(storyChoice)document.querySelectorAll("#storyChoices .choice").forEach(b=>b.classList.toggle("selected",b.textContent===storyChoice));
+  if(started){
+   refreshNav();go(Math.min(Number.isInteger(d.current)?d.current:0,getHighestUnlocked()));
+   $("next1").disabled=!missionPassed[0];$("next4").disabled=!missionPassed[3];$("next5").disabled=!missionPassed[4];
+   if(wordPassed.every(Boolean)){$("nextWordSentence").disabled=false;}
+   if(paraPassed)$("sortFeedback").textContent="Progress dipulihkan · urutan paragraf sebelumnya sudah dinyatakan benar.";
+   if(storyPassed)$("storyFeedback").textContent="Progress dipulihkan · misi ini sudah lulus.";
+   if(missionPassed[0])$("vocabFeedback").textContent="Jawaban dan status kelulusan dipulihkan.";
+   if(missionPassed[4])$("listenFeedback").textContent="Jawaban listening dan status kelulusan dipulihkan.";
+   if(missionPassed[5]){$("finalFeedback").textContent="Tulisan dan checklist dipulihkan."; $("pdfButton").disabled=false;}
+  }
+  const status=$("saveStatus");if(status)status.textContent="Progress sebelumnya berhasil dipulihkan.";
+ }catch(e){console.warn("Progress restore failed:",e);}
 }
 function escapeHtml(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function downloadStudentPDF(){
@@ -534,6 +583,17 @@ function downloadStudentPDF(){
  window.print();
 }
 restoreProgress();
+// Autosave every student edit and interaction; no manual Save button is required.
+let autosaveTimer=null;
+function queueAutosave(){
+ clearTimeout(autosaveTimer);
+ autosaveTimer=setTimeout(()=>saveProgress(false),250);
+}
+document.addEventListener("input",e=>{if(e.target.matches("input,textarea,select"))queueAutosave();});
+document.addEventListener("change",e=>{if(e.target.matches("input,textarea,select"))queueAutosave();});
+document.addEventListener("click",e=>{if(e.target.closest("button,.choice,.word-tile"))queueAutosave();});
+window.addEventListener("pagehide",()=>saveProgress(false));
+window.addEventListener("beforeunload",()=>saveProgress(false));
 </script>
 
 </body></html>
