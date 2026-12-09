@@ -148,7 +148,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:18px}
 <section class="panel" id="p5">
 <h2>Mission 5 · Listening Investigation</h2><p class="sub">Listen to the story. The narrator will stop before the mystery is solved. Imagine what happens next.</p>
 <div class="card"><span class="tag">Audio story · The Map</span><h3>Listen carefully</h3><p class="muted">Dengarkan rekaman narasi. File audio disertakan dalam folder <code>assets</code>, sehingga dapat diputar secara offline.</p>
-<audio id="audioPlayer" controls preload="metadata" src="assets/mission5-listening-story.mp3"></audio>
+<audio id="audioPlayer" controls preload="none" src="assets/mission5-listening-story.mp3"></audio><p class="image-note" id="listeningAudioStatus" role="status" aria-live="polite">Audio narration · Mission 5</p>
 <div class="actions"><button class="btn teal" onclick="playListening()">▶ Play narrated story</button><button class="btn secondary" onclick="stopListening()">Stop</button><button class="btn secondary" onclick="showTranscript()">Show / hide transcript</button></div>
 <div id="transcript" hidden class="story-output" style="margin-top:10px"></div></div>
 <div class="card" style="margin-top:14px"><h3>Listening questions</h3><div id="listenQuestions"></div><div class="actions"><button class="btn teal" onclick="checkListening()">Check answers</button></div><div class="feedback" id="listenFeedback"></div></div>
@@ -177,8 +177,8 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:18px}
 <div><label>How do they solve the problem?</label><textarea id="solution" placeholder="Explain what the characters do..."></textarea></div>
 <div><label>Choose your ending</label><select id="ending"><option value="">Choose an ending...</option><option>Happy ending</option><option>Unexpected twist</option><option>Sad ending</option><option>Mysterious ending</option></select></div>
 </div>
-<h3>B. Write your narrative (180–250 words)</h3>
-<p class="muted">Write 4–5 paragraphs. Include orientation, complication, events/climax, and resolution.</p>
+<h3>B. Write your narrative (minimum 70 words)</h3>
+<p class="muted">Write a short story of at least 70 words. Four short paragraphs are recommended: orientation, complication, events/climax, and resolution. You may write more, but there is no maximum word limit.</p>
 <div class="card">
 <label>Paragraph 1 · Orientation — who, where, when?</label><textarea class="para" id="para1" placeholder="One day, three friends..."></textarea>
 <label>Paragraph 2 · Complication — what problem appears?</label><textarea class="para" id="para2" placeholder="Suddenly, they noticed..."></textarea>
@@ -434,12 +434,30 @@ function checkStoryOrder(){
 
 $("transcript").textContent=listeningText;
 $("listenQuestions").innerHTML=q.map((x,i)=>`<div style="margin:12px 0"><strong>${i+1}. ${x[0]}</strong><div class="answer-list">${x[1].map((a,j)=>`<label class="choice"><input type="radio" name="l${i}" value="${j}" style="width:auto"> ${a}</label>`).join("")}</div></div>`).join("");
-function playListening(){
- const player=$("audioPlayer");
- if(!player||!player.src){alert("File audio listening belum tersedia. Pastikan folder assets ikut diekstrak bersama HTML.");return;}
- player.play().catch(()=>alert("Audio tidak dapat diputar. Periksa apakah folder assets berada di samping file HTML."));
+const LISTENING_AUDIO_REMOTE="https://raw.githubusercontent.com/saintmi/The-Forgotten-Forest-Grade-9/main/assets/mission5-listening-story.mp3";
+let listeningAudioFallbackUsed=false;
+function setListeningAudioStatus(message){const el=$("listeningAudioStatus");if(el)el.textContent=message;}
+function configureListeningAudio(){
+ const player=$("audioPlayer");if(!player)return;
+ player.addEventListener("error",()=>{
+  if(!listeningAudioFallbackUsed){listeningAudioFallbackUsed=true;setListeningAudioStatus("Local audio unavailable. Loading the published audio file...");player.src=LISTENING_AUDIO_REMOTE;player.load();}
+  else setListeningAudioStatus("Audio could not be loaded. Check your internet connection or ask your teacher for the MP3 file.");
+ });
+ player.addEventListener("canplay",()=>setListeningAudioStatus("Audio ready. Press Play to listen."));
+ player.addEventListener("playing",()=>setListeningAudioStatus("Playing the listening story..."));
+ player.addEventListener("ended",()=>setListeningAudioStatus("Story finished. You can replay it."));
+ player.addEventListener("stalled",()=>setListeningAudioStatus("Audio is taking longer to load. Please wait..."));
 }
-function stopListening(){const player=$("audioPlayer");if(player){player.pause();player.currentTime=0;}}
+configureListeningAudio();
+function playListening(){
+ const player=$("audioPlayer");if(!player){setListeningAudioStatus("Audio player is missing from this page.");return;}
+ if(player.readyState===0)player.load();
+ player.play().then(()=>setListeningAudioStatus("Playing the listening story...")).catch(()=>{
+  if(!listeningAudioFallbackUsed){listeningAudioFallbackUsed=true;setListeningAudioStatus("Trying the published audio file...");player.src=LISTENING_AUDIO_REMOTE;player.load();player.play().then(()=>setListeningAudioStatus("Playing the listening story...")).catch(()=>setListeningAudioStatus("Audio could not start. Check your internet connection or use the audio controls."));}
+  else setListeningAudioStatus("Audio could not start. Check your internet connection or use the audio controls.");
+ });
+}
+function stopListening(){const player=$("audioPlayer");if(player){player.pause();player.currentTime=0;setListeningAudioStatus("Playback stopped.");}}
 function showTranscript(){$("transcript").hidden=!$("transcript").hidden;}
 function checkListening(){
  let n=0;listeningAnswers=[];
@@ -453,15 +471,15 @@ function previewStory(){
  let ps=[1,2,3,4,5].map(i=>$("para"+i).value.trim()).filter(Boolean);
  let story=ps.join("\n\n");$("storyPreview").textContent=title+"\n\n"+story;
  let count=story.trim()?story.trim().split(/\s+/).length:0;
- $("wordCount").textContent=`Word count: ${count} · Target: 180–250 words`;return {title,story,count,paragraphs:ps};
+ $("wordCount").textContent=`Word count: ${count} · Minimum: 70 words`;return {title,story,count,paragraphs:ps};
 }
 function checkFinalStory(){
  const {count}=previewStory(),ticks=[...document.querySelectorAll(".tick")].filter(x=>x.checked).length;
- finalPassed=count>=180&&count<=250&&ticks===6;
+ finalPassed=count>=70&&ticks===6;
  markPassed(5,finalPassed,$("finalFeedback"));
  $("finalFeedback").textContent=finalPassed?
  "100% · Writing mission passed. Your complete student report is ready to download as PDF.":
- `Not yet 100% · ${ticks}/6 checklist items and ${count} words. Required: all 6 checklist items and 180–250 words.`;
+ `Belum lulus · ${ticks}/6 checklist items dan ${count} kata. Syarat: minimal 70 kata dan semua 6 checklist items.`;
  $("pdfButton").disabled=!finalPassed;
 }
 function saveProgress(showAlert=true){
